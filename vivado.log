@@ -358,3 +358,49 @@ WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-f
 WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
 WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
 WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Microprocessor.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Microprocessor.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+ERROR: [Common 17-180] Spawn failed: No error
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\CPU.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+ERROR: [Common 17-180] Spawn failed: No error
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control_Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control_Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control_Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control_Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control_Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+update_compile_order -fileset sources_1
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control_Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\Control Unit.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]
+WARNING: [filemgmt 56-199] Attempt to get parsing info during refresh. "On-the-fly" syntax checking information may be incorrect. [X:\Vivado_Projects\EC311_Microprocessor\EC311_Microprocessor.srcs\sources_1\new\RAM.v:]

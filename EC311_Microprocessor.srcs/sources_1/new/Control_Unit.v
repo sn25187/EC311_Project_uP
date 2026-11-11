@@ -21,6 +21,10 @@
 
 
 module Control_Unit(
-
+    output dataBus0,
+    output dataBus1,
+    output addressBus0,
+    output addressBus1,
+    output addressBus2
     );
 endmodule
