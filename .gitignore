@@ -1,0 +1,15 @@
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.cache/
+*.ip_user_files/
+.Xil/
+*.log
+*.jou
+*.str
+*.dmp
+*.dcp
+*.vho
+*.veo
+*.xml
