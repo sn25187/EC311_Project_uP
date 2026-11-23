@@ -3,7 +3,7 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 11/10/2026 04:43:33 PM
+// Create Date: 11/22/2026 07:36:04 PM
 // Design Name: 
 // Module Name: Microprocessor
 // Project Name: 
@@ -21,9 +21,13 @@
 
 
 module Microprocessor(
-
+    input reset,
+    input test,
+    output romAddress,
+    output [3:0] ramAddress,
+    inout [3:0] data
     );
-    CPU cpu();
-    Loader loader();
-    USB_UART uart();
+    ALU LogicUnit();
+    Control_Unit ControlUnit();
+    Register_File RegisterFile();
 endmodule

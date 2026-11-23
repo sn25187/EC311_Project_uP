@@ -3,9 +3,9 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 11/10/2026 04:43:33 PM
+// Create Date: 11/22/2026 07:40:02 PM
 // Design Name: 
-// Module Name: Microprocessor
+// Module Name: Register_File
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
@@ -18,12 +18,13 @@
 // Additional Comments:
 // 
 //////////////////////////////////////////////////////////////////////////////////
-module CPU(
 
-);
-ALU alu();
-Control_Unit cu();
-RAM ram();
-RegisterFile regFile();
 
+module Register_File(
+    inout dataBus0,
+    inout dataBus1,
+    input addressBus0,
+    input addressBus1,
+    input writeEnable
+    );
 endmodule
