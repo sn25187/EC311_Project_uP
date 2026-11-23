@@ -21,12 +21,9 @@
 
 
 module Microprocessor(
-    input reset,
-    input test,
-    output romAddress,
-    output [3:0] ramAddress,
-    inout [3:0] data
+
     );
+    
     ALU LogicUnit();
     Control_Unit ControlUnit();
     Register_File RegisterFile();

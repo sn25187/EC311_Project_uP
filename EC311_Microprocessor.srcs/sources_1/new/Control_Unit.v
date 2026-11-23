@@ -21,6 +21,8 @@
 
 
 module Control_Unit(
+    input clk,
+    
     output dataBus0,
     output dataBus1,
     output addressBus0,
