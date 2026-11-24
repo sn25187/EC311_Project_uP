@@ -23,7 +23,7 @@
 module Program_Stack(
     //Timing signals
     input clk,
-    input [4:0] cycle,
+    input [3:0] cycle,
     
     //Control signals
     input reset,
@@ -35,33 +35,33 @@ module Program_Stack(
     inout [3:0] dataLine
     );
     reg [2:0] stackPointer;
-    reg [11:0] programCounter;
     reg [11:0] stack0;
     reg [11:0] stack1;
     reg [11:0] stack2;
+    reg [11:0] stack3;
     
-    reg dataIn;
     reg [3:0] outputData;
     reg outputEnable;
-    
-    
+        
+    always@(posedge clk) begin
+        if(reset) begin
+            stackPointer = 0;
+            stack0 = 0;
+            stack1 = 0;
+            stack2 = 0;
+            stack3 = 0;   
+        end
+        else if(writeEnable) begin
+            if(cycle == ) begin
+            stackPointer = stackPointer + 1;
+            
+        end
+    end
+    //always block conditionally assigning output data based on selected stack and dataword
     always@(*) begin
+        outputData = 4'bZ;
         case(stackPointer)
             0: begin
-                if(cycle == 0) begin
-                    outputData = programCounter[11-:4];
-                end
-                if(cycle == 1) begin
-                    outputData = programCounter[7-:4];
-                end
-                if(cycle == 2) begin
-                    outputData = programCounter[3-:4];
-                end
-                else begin
-                    outputData = 4'bZ;
-                end   
-            end
-            1: begin
                 if(cycle == 0) begin
                     outputData = stack0[11-:4];
                 end
@@ -75,10 +75,10 @@ module Program_Stack(
                     outputData = 4'bZ;
                 end   
             end
-            2: begin
+            1: begin
                 if(cycle == 0) begin
                     outputData = stack1[11-:4];
-                end 
+                end
                 if(cycle == 1) begin
                     outputData = stack1[7-:4];
                 end
@@ -87,12 +87,12 @@ module Program_Stack(
                 end
                 else begin
                     outputData = 4'bZ;
-                end
+                end   
             end
-            3: begin
+            2: begin
                 if(cycle == 0) begin
                     outputData = stack2[11-:4];
-                end
+                end 
                 if(cycle == 1) begin
                     outputData = stack2[7-:4];
                 end
@@ -103,7 +103,23 @@ module Program_Stack(
                     outputData = 4'bZ;
                 end
             end
+            3: begin
+                if(cycle == 0) begin
+                    outputData = stack3[11-:4];
+                end
+                if(cycle == 1) begin
+                    outputData = stack3[7-:4];
+                end
+                if(cycle == 2) begin
+                    outputData = stack3[3-:4];
+                end
+                else begin
+                    outputData = 4'bZ;
+                end
+            end
         endcase
     end
+    //If output enable, drive data onto dataLine,
+    //else let the line float
     assign dataLine = (outputEnable)? outputData : 4'bZ;
 endmodule
