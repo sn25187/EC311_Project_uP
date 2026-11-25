@@ -21,7 +21,7 @@
 module Program_Stack(
     //Timing signals
     input clk,
-    input [3:0] phase, //part of machine instruction cycle
+    input [2:0] phase, //part of machine instruction cycle
     input cycle, //whether in first or second machine instruction cycle of operation
     
     //Control signals
@@ -29,8 +29,8 @@ module Program_Stack(
     input inc_inhibit,  // 1 = skip the A3 increment (second cycle of JIN)  
       
     //Data signal
-    input [2:0] op,
-    inout [3:0] dataLine
+    input [2:0] op, //what operation is being run
+    inout [3:0] dataLine //connection to the dataBus
     );
     
     // phases
@@ -46,25 +46,25 @@ module Program_Stack(
     
     reg [1:0] stackPointer;
     reg [11:0] stack [0:3];
-    wire nextStack = stackPointer + 1;
+    wire [1:0] nextStack = stackPointer + 1;
     wire [11:0] programCounter = stack[stackPointer];
     
     reg [3:0] outputData;
-    reg outputEnable;
+    wire outputEnable;
     
     reg [3:0] hiHold;          // parked address [11:8] from the first JUN/JMS word
         
     always@(posedge clk) begin
         if(reset) begin
-            stackPointer = 0;
-            hiHold = 0;
-            stack[0] = 0;
-            stack[1] = 0;
-            stack[2] = 0;
-            stack[3] = 0; 
+            stackPointer <= 0;
+            hiHold <= 0;
+            stack[0] <= 0;
+            stack[1] <= 0;
+            stack[2] <= 0;
+            stack[3] <= 0; 
         end
         else begin
-            case(phase)
+            case(phase)        
                 // PC increments after the address has gone out, every instruction cycle
                 PH_A3: begin
                     if (!inc_inhibit) begin
@@ -121,12 +121,13 @@ module Program_Stack(
             PH_A1: begin
                 outputData = programCounter[3:0];
             end
-            default begin
+            default: begin
                 outputData = 4'bZ;
             end
         endcase
     end
     //If output enable, drive data onto dataLine,
     //else let the line float
+    assign outputEnable = (phase == PH_A1) || (phase == PH_A2) || (phase == PH_A3);
     assign dataLine = (outputEnable)? outputData : 4'bZ;
 endmodule
