@@ -23,8 +23,4 @@
 module Topsheet(
 
     );
-    Microprocessor CPU();
-    RAM ram();
-    Loader loader();
-    USB_UART uart();
 endmodule

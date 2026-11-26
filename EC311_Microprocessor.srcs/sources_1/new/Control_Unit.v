@@ -22,11 +22,10 @@
 
 module Control_Unit(
     input clk,
-    
-    output dataBus0,
-    output dataBus1,
-    output addressBus0,
-    output addressBus1,
-    output addressBus2
+    inout 
+
     );
+    Timing_Generator timningGen();
+    Instruction_Register instrReg();
+    Instruction_Decoder instrDec();
 endmodule

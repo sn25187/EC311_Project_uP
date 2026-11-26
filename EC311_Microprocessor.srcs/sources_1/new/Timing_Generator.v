@@ -19,10 +19,10 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 module Timing_Generator (
-    input  wire clk,
-    input  wire rst,
+    input clk,
+    input rst,
     output reg [2:0] state,   // 0=A1 1=A2 2=A3 3=M1 4=M2 5=X1 6=X2 7=X3
-    output wire sync
+    output sync
 );
     localparam PH_A1 = 0, 
                PH_A2 = 1, 

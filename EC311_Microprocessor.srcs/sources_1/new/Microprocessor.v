@@ -23,8 +23,4 @@
 module Microprocessor(
 
     );
-    
-    ALU LogicUnit();
-    Control_Unit ControlUnit();
-    Register_File RegisterFile();
 endmodule

@@ -30,7 +30,7 @@ module Program_Stack(
       
     //Data signal
     input [2:0] op, //what operation is being run
-    inout [3:0] dataLine //connection to the dataBus
+    inout [3:0] dataBus //connection to the dataBus
     );
     
     // phases
@@ -75,14 +75,14 @@ module Program_Stack(
                 PH_M1: if (cycle == 1) begin
                     case (op)
                         OP_JUN: begin
-                            stack[stackPointer][7:4] <= dataLine;
+                            stack[stackPointer][7:4] <= dataBus;
                             stack[stackPointer][11:8] <= hiHold;
                         end
                         OP_JMS: begin
-                            stack[nextStack][7:4] <= dataLine;
+                            stack[nextStack][7:4] <= dataBus;
                             stack[nextStack][11:8] <= hiHold;
                         end
-                        OP_JLOW: stack[stackPointer][7:4] <= dataLine;   // page bits untouched
+                        OP_JLOW: stack[stackPointer][7:4] <= dataBus;   // page bits untouched
                         default: ;
                     endcase
                 end
@@ -90,17 +90,17 @@ module Program_Stack(
                 PH_M2: begin
                     if (cycle == 0) begin
                         if (op == OP_JUN || op == OP_JMS)
-                            hiHold <= dataLine; // address [11:8], parked
+                            hiHold <= dataBus; // address [11:8], parked
                         else if (op == OP_BBL)
                             stackPointer <= stackPointer - 2'd1; // return address already in place
                     end else begin
                         case (op)
-                            OP_JUN:  stack[stackPointer][3:0] <= dataLine;
+                            OP_JUN:  stack[stackPointer][3:0] <= dataBus;
                             OP_JMS:  begin
-                                stack[nextStack][3:0] <= dataLine;
+                                stack[nextStack][3:0] <= dataBus;
                                 stackPointer <= nextStack;   // commit the push last
                             end
-                            OP_JLOW: stack[stackPointer][3:0] <= dataLine;
+                            OP_JLOW: stack[stackPointer][3:0] <= dataBus;
                             default: ;
                         endcase
                     end
@@ -110,7 +110,7 @@ module Program_Stack(
     end
     //always block conditionally assigning output data based on selected stack and dataword
     always@(*) begin
-        outputData = 4'bZ;
+        outputData = 0;
         case(phase)
             PH_A3: begin
                 outputData = programCounter[11:8];
@@ -122,12 +122,12 @@ module Program_Stack(
                 outputData = programCounter[3:0];
             end
             default: begin
-                outputData = 4'bZ;
+                outputData = 0;
             end
         endcase
     end
-    //If output enable, drive data onto dataLine,
+    //If output enable, drive data onto dataBus,
     //else let the line float
     assign outputEnable = (phase == PH_A1) || (phase == PH_A2) || (phase == PH_A3);
-    assign dataLine = (outputEnable)? outputData : 4'bZ;
+    assign dataBus = (outputEnable)? outputData : 4'bZ;
 endmodule
