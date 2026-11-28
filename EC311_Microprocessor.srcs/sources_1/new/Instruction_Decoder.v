@@ -21,10 +21,10 @@
 
 
 module Instruction_Decoder(
-    input  wire [3:0] opr,
-    input  wire [3:0] opa,
-    output reg        two_word,     // JCN, FIM, JUN, JMS, ISZ
-    output reg        is_alu_op,
+    input [3:0] opr,
+    input [3:0] opa,
+    output reg two_word,     // JCN, FIM, JUN, JMS, ISZ
+    output reg is_alu_op,
     output reg [3:0]  alu_op,
     
     //control lines

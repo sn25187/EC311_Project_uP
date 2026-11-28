@@ -22,6 +22,7 @@ module Instruction_Register(
     input clk,
     input [2:0] phase,
     input [3:0] dataBus,
+    
     output reg [3:0] operator,
     output reg [3:0] operand
     );
