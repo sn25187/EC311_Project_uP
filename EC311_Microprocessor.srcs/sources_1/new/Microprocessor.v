@@ -32,7 +32,7 @@ module Microprocessor(
     wire accWriteEnable, tempRegWriteEnable;
     
     //output lines
-    wire [3:0] accData, tempRegData
+    wire [3:0] accData, tempRegData;
     
     Register accumulator(.clk(clk), .reset(cpuReset), 
                          .writeEnable(accWriteEnable), 
@@ -40,5 +40,7 @@ module Microprocessor(
     Register temporaryRegister(.clk(clk), .reset(cpuReset), 
                          .writeEnable(tempRegWriteEnable), 
                          .dataIn(dataBus), .dataOut(tempRegData));
-    Instruction_Register(.clk(clk), . , .dataBus(dataBus), .operator(), .operand());
+    Instruction_Register instructionRegister(.clk(clk), . , .dataBus(dataBus), .operator(), .operand());
+    ALU alu(.opcode(opcode), .a(acc), .b(b_operand),
+                  .cin(cy), .result(alu_result), .cout(alu_cout));
 endmodule
