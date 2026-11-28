@@ -42,25 +42,16 @@ module Instruction_Decoder(
     output reg regFileOutputEnable,
     
     //Program Stack control lines
+    output reg stackIncInhibit,
+    output reg [2:0] stackOperations,
     
     //Register File control lines
     
     //Flag flip flops control lines
-    
-    //control lines to be changed
-    output reg reg_write,
-    output reg carry_update,
-    output reg pc_load,
-    output reg stack_push,
-    output reg stack_pop,
-    output reg io_op
-    // ...add as needed
+    output reg flagWrite;
 );
     always @* begin
         // defaults: everything off (avoids latches)
-        two_word = 0; is_alu_op = 0; alu_op = 0;
-        reg_write = 0; acc_write = 0; carry_update = 0;
-        pc_load = 0; stack_push = 0; stack_pop = 0; io_op = 0;
 
         case (opr)
             4'h0: ; // NOP

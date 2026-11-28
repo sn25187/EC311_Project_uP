@@ -41,11 +41,15 @@ module Microprocessor(
     
     //ALU lines
     wire [7:0] opcode = {operator, operand};
-    wire [3:0] aluResult
+    wire [3:0] aluResult;
     wire aluCarryIn, aluCout;
     
     //Program Stack lines
-    wire programStackOutputEnable;
+    wire programStackOutputEnable, incInhibit;
+    wire [2:0] stackOperations;
+
+    //Flag lines
+    wire flagWrite, flagInput, flagOutput;
     
     //Control Unit lines
     wire [2:0] instructionPhase;
@@ -58,8 +62,8 @@ module Microprocessor(
     
     //Temporary Register instantiation                     
     Register temporaryRegister(.clk(clk), .reset(cpuReset), 
-                         .writeEnable(tempRegWriteEnable), 
-                         .dataIn(dataBus), .dataOut(tempRegData));
+                               .writeEnable(tempRegWriteEnable), 
+                               .dataIn(dataBus), .dataOut(tempRegData));
    
     //Instruction Register instantiation                     
     Instruction_Register instructionRegister(.clk(clk), .phase(instructionPhase), 
@@ -68,13 +72,18 @@ module Microprocessor(
 
     //ALU instantiation
     ALU alu(.opcode(opcode), .a(accData), .b(tempRegData),
-            .cin(aluCarryIn), .result(aluResult), .cout(aluCout));
+            .cin(flagOutput), .result(aluResult), .cout(aluCout));
     
     //Program Stack instanstiation              
     Program_Stack programStack(.clk(clk), .phase(instructionPhase), 
                                .cycle(secondCycle), .reset(cpuReset),
-                               .incInhibit(), .operation(), .dataIn(), 
-                               .dataOut(programStackData), .outputEnable(programStackOutputEnable));              
+                               .incInhibit(incInhibit), .operation(stackOperations), 
+                               .dataIn(dataBus), .dataOut(programStackData), 
+                               .outputEnable(programStackOutputEnable));              
+     
+     //Flag flip flip instantiation
+     Flags flags(.clk(clk), .rst(cpuReset), .c_we(flagWrite), 
+                 .c_in(flagInput), .c(flagOutput))
      
      //Control Unit instantiation
 endmodule
