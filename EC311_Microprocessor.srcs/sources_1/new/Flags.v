@@ -24,13 +24,13 @@ module Flags(
     input clk,
     input rst,
     
-    input cy_we,//carry write enable
-    input cy_in,
-    output reg cy
+    input c_we,//carry write enable
+    input c_in,
+    output reg c
     );
     
     always @(posedge clk)
-        if (rst) cy <= 1'b0;
-        else if (cy_we) cy <= cy_in;
+        if (rst) c <= 1'b0;
+        else if (c_we) c <= c_in;
     
 endmodule
