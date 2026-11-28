@@ -83,7 +83,7 @@ module Microprocessor(
      
      //Flag flip flip instantiation
      Flags flags(.clk(clk), .rst(cpuReset), .c_we(flagWrite), 
-                 .c_in(flagInput), .c(flagOutput))
+                 .c_in(flagInput), .c(flagOutput));
      
      //Control Unit instantiation
 endmodule

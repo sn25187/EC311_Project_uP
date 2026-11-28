@@ -48,7 +48,7 @@ module Instruction_Decoder(
     //Register File control lines
     
     //Flag flip flops control lines
-    output reg flagWrite;
+    output reg flagWrite
 );
     always @* begin
         // defaults: everything off (avoids latches)
