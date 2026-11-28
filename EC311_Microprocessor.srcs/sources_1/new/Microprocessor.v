@@ -21,6 +21,24 @@
 
 
 module Microprocessor(
-
+    input clk,
+    input cpuReset
+    
     );
+    //Internal data bus for data transmission
+    wire [3:0] dataBus;
+    
+    //Write enable lines
+    wire accWriteEnable, tempRegWriteEnable;
+    
+    //output lines
+    wire [3:0] accData, tempRegData
+    
+    Register accumulator(.clk(clk), .reset(cpuReset), 
+                         .writeEnable(accWriteEnable), 
+                         .dataIn(dataBus), .dataOut(accData));
+    Register temporaryRegister(.clk(clk), .reset(cpuReset), 
+                         .writeEnable(tempRegWriteEnable), 
+                         .dataIn(dataBus), .dataOut(tempRegData));
+    Instruction_Register(.clk(clk), . , .dataBus(dataBus), .operator(), .operand());
 endmodule

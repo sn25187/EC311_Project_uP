@@ -21,10 +21,10 @@
 
 
 module Register(
-    input        clk,
-    input        reset,
-    input        writeEnable,
-    input  [3:0] dataIn,         
+    input clk,
+    input reset,
+    input writeEnable,
+    input [3:0] dataIn,         
 
     output [3:0] dataOut         
 );

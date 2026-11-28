@@ -25,16 +25,35 @@ module Instruction_Decoder(
     input [3:0] opa,
     output reg two_word,     // JCN, FIM, JUN, JMS, ISZ
     output reg is_alu_op,
-    output reg [3:0]  alu_op,
+    output reg [3:0] alu_op,
     
-    //control lines
-    output reg        reg_write,
-    output reg        acc_write,
-    output reg        carry_update,
-    output reg        pc_load,
-    output reg        stack_push,
-    output reg        stack_pop,
-    output reg        io_op
+    //ALU control lines
+    
+    //Accumulator control lines
+    output reg accWriteEnable,
+    output reg accOutputEnable,
+    
+    //Temporary Register control lines
+    output reg tempRegWriteEnable,
+    output reg tempRegOutputEnable,
+        
+    //Register File control lines
+    output reg regFileWriteEnable,
+    output reg regFileOutputEnable,
+    
+    //Program Stack control lines
+    
+    //Register File control lines
+    
+    //Flag flip flops control lines
+    
+    //control lines to be changed
+    output reg reg_write,
+    output reg carry_update,
+    output reg pc_load,
+    output reg stack_push,
+    output reg stack_pop,
+    output reg io_op
     // ...add as needed
 );
     always @* begin
