@@ -6,7 +6,7 @@ module Program_Stack(
 
     // Control signals
     input reset,
-    input inc_inhibit, // 1 = skip the A3 increment (second cycle of JIN)
+    input incInhibit, // 1 = skip the A3 increment (second cycle of JIN)
 
     // Data signals
     input [2:0] operation, // what operation is being run
@@ -48,7 +48,7 @@ module Program_Stack(
             case (phase)
                 // PC increments after the address has gone out, every instruction cycle
                 PH_A3: begin
-                    if (!inc_inhibit)
+                    if (!incInhibit)
                         stack[stackPointer] <= stack[stackPointer] + 12'd1;
                 end
 
