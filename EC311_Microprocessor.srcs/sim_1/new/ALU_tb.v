@@ -24,9 +24,9 @@ module ALU_tb(
 
     );
     //Testbench values
-    reg [7:0] opcode;
-    reg [3:0] a;
-    reg [3:0] b;
+    reg [3:0] opcode;
+    reg [3:0] acc;
+    reg [3:0] treg;
     reg c_in;
     wire [3:0] result;
     wire c_out;
@@ -34,7 +34,7 @@ module ALU_tb(
     integer e_result;
     integer i,j,k;
     
-    ALU alu_tb(.opcode(opcode),.a(a),.b(b),.c_in(c_in),.result(result),.c_out(c_out));
+    ALU alu_tb(.opcode(opcode),.acc(acc),.treg(terg),.c_in(c_in),.result(result),.c_out(c_out));
     
     task test_arithmatic; //to test arithmatic
         input [7:0] in_op;
@@ -43,8 +43,8 @@ module ALU_tb(
         input in_c;
         begin
         opcode=in_op;
-        a=in_a;
-        b=in_b;
+        acc=in_a;
+        treg=in_b;
         c_in=in_c;
         end
     endtask
@@ -54,13 +54,13 @@ module ALU_tb(
     for (j = 0; j < 16; j = j + 1)
     for (k = 0; k < 2;  k = k + 1) begin
         // ADD: plain integer addition
-        opcode = 8'h8; a = i; b = j; c_in = k; #1;
+        opcode = 3'd0; acc = i; treg = j; c_in = k; #1;
         e_result = i + j + k;
         if (result !== (e_result % 16) || c_out !== (e_result >= 16))
             $display("FAIL ADD", i, j, k);
 
         // SUB: A - B - borrow, where borrow = cin
-        opcode = 8'h9; #1;
+        opcode = 3'd1; #1;
         e_result = i - j - k;
         if (result !== ((e_result + 32) % 16) || c_out !== (e_result >= 0))
             $display("FAIL SUB", i, j, k);

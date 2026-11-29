@@ -77,7 +77,7 @@ module Microprocessor(
                                              .operand(operand));
 
     //ALU instantiation
-    ALU alu(.opcode(opcode), .a(accData), .b(tempRegData),
+    ALU alu(.opcode(opcode), .acc(accData), .treg(tempRegData),
             .cin(flagOutput), .result(aluResult), .cout(aluCout));
     
     //Program Stack instanstiation              
