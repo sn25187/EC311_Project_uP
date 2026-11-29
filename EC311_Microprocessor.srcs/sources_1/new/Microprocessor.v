@@ -30,10 +30,12 @@ module Microprocessor(
       
     //Accumulator lines
     wire accWriteEnable;
+    wire accOutputEnable;
     wire [3:0] accData;
     
     //Temporary Register lines
     wire tempRegWriteEnable;
+    wire tempRegOutputEnable;
     wire [3:0] tempRegData;
     
     //Instruction Register lines
@@ -42,7 +44,7 @@ module Microprocessor(
     //ALU lines
     wire [3:0] aluOp;
     wire [3:0] aluResult;
-    wire aluCarryIn, aluCout;
+    wire aluCarryIn, aluCout, aluOutputEnable;
     
     //Program Stack lines
     wire programStackOutputEnable, incInhibit;
@@ -54,6 +56,10 @@ module Microprocessor(
     //Control Unit lines
     wire [2:0] instructionPhase;
     wire secondCycle;
+    
+    //External Buffer lines
+    wire externalDataBufferInEnable;
+    wire [3:0] externalDataBuffer;
     
     //Accumulator instantiation
     Register accumulator(.clk(clk), .reset(cpuReset), 
