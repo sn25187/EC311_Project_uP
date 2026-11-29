@@ -21,6 +21,13 @@
 
 
 module Topsheet(
+    input clk,
+    input reset
     
     );
+    
+    ROM rom(.clk(clk), .reset(reset), 
+            .phase(), .dataIn(), 
+            .writeEnable(), .outputEnable(),
+            .dataOut());
 endmodule

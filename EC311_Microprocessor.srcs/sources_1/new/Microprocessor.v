@@ -40,7 +40,7 @@ module Microprocessor(
     wire [3:0] operator, operand;
     
     //ALU lines
-    wire [7:0] opcode = {operator, operand};
+    wire [3:0] aluOp;
     wire [3:0] aluResult;
     wire aluCarryIn, aluCout;
     
@@ -49,7 +49,7 @@ module Microprocessor(
     wire [2:0] stackOperations;
 
     //Flag lines
-    wire flagWrite, flagInput, flagOutput;
+    wire flagWrite, flagInput, flagOutput, flagOutputEnable;
     
     //Control Unit lines
     wire [2:0] instructionPhase;
@@ -86,4 +86,11 @@ module Microprocessor(
                  .c_in(flagInput), .c(flagOutput));
      
      //Control Unit instantiation
+
+     assign dataBus = ({4{accOutputEnable}} & accData) |
+                      ({4{tempRegOutputEnable}} & tempRegData) |
+                      ({4{aluOutputEnable}} & aluResult) |
+                      ({4{programStackOutputEnable}} & programStackData) |
+                      ({4{flagOutputEnable}} & flagOutput) |
+                      ({4{externalDataBufferInEnable}} & externalDataBuffer);
 endmodule

@@ -21,13 +21,14 @@
 
 
 module Instruction_Decoder(
-    input [3:0] opr,
-    input [3:0] opa,
-    output reg two_word,     // JCN, FIM, JUN, JMS, ISZ
-    output reg is_alu_op,
-    output reg [3:0] alu_op,
+    input [3:0] operator,
+    input [3:0] operand,
+    
+    output reg twoWord,     // JCN, FIM, JUN, JMS, ISZ
     
     //ALU control lines
+    output reg [3:0] alu_op,
+    output reg aluOutputEnable,
     
     //Accumulator control lines
     output reg accWriteEnable,
@@ -45,10 +46,14 @@ module Instruction_Decoder(
     output reg stackIncInhibit,
     output reg [2:0] stackOperations,
     
-    //Register File control lines
-    
     //Flag flip flops control lines
     output reg flagWrite
+
+    //ROM control lines
+        //None
+
+    //RAM control lines
+        //Weird
 );
     always @* begin
         // defaults: everything off (avoids latches)
