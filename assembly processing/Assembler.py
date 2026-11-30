@@ -1,9 +1,5 @@
-import warnings
-
-
 # CUSTOMIZABLES
 assemblyFile = "asm.txt"
-
 
 # CONSTANTS
 NO_MOD = {
@@ -20,11 +16,7 @@ NO_MOD = {
 
 REG_OPS = {"INC": 0x60, "ADD": 0x80, "SUB": 0x90, "LD": 0xA0, "XCH": 0xB0}
 IMM_OPS = {"BBL": 0xC0, "LDM": 0xD0}
-PAIR_OPS = {"SRC": 0x21, "FIN": 0x30, "JIN": 0x31}   # opcode | (pair << 1)
-
-# JCN condition bits: 8 = invert, 4 = acc zero, 2 = carry, 1 = test pin zero
-#COND_BITS = {"N": 8, "Z": 4, "C": 2, "T": 1}  # what's this for?
-#JCN_ALIASES = {"JT": 0x1, "JNT": 0x9, "JC": 0x2, "JNC": 0xA, "JZ": 0x4, "JNZ": 0xC}
+PAIR_OPS = {"SRC": 0x21, "FIN": 0x30, "JIN": 0x31} 
 TWO_BYTE = {"JCN":0x10, "FIM":0x20, "JUN":0x40, "JMS":0x50, "ISZ":0x70}
 
 # FUNCTIONS =====================================================
@@ -52,16 +44,18 @@ def getModVal(mod):
 cmtRmvd = []
 asmConsts = dict()
 
+
+
+# omit comments and cosntants from pass 1 and pass 2
 with open(assemblyFile, "r", encoding="utf-8") as input:
     for line in input:
-        if("=" in line and not("*" in line)):
-            varName, _, val = line.rpartition("=")
-            asmConsts.setdefault(varName.strip(), int(val.strip()))
-        else:
-            curr = line.partition(";")[0]
-            if(len(curr) != 0):
+        curr = line.partition(";")[0]
+        if(len(curr.strip()) != 0):
+            if("=" in curr and not("*" in curr)):
+                varName, _, val = curr.rpartition("=")
+                asmConsts.setdefault(varName.strip(), int(val.strip()))
+            else:
                 cmtRmvd.append(curr.strip())
-        
 
 # TRANSLATE TO BINARY & FIND ADDRESS OF EACH LABEL ===============
 
@@ -73,13 +67,14 @@ trunct = [] # truncated inputs
 for line in cmtRmvd:
     if(line[0] == "*"):
         adct = int(line.rpartition("=")[2])
+        trunct.append(line)
         continue
     label, _, instr = line.rpartition("\t")
     mnemonic, _, mod = instr.partition(" ")
 
     # if there is a label, add it to the dictionary
     if(label != ''): 
-        labmap.setdefault(label, bin(adct)[2:])
+        labmap.setdefault(label, bin(adct)[2:].zfill(12))
 
     trunct.append(instr)
 
@@ -90,9 +85,13 @@ for line in cmtRmvd:
 
 
 # pass 2: turn everything into binary   
+temp = ["00000000"]*4096
 
-temp = [] # stores binary translations
+adct = 0
 for line in trunct:
+    if(adct >= 4096):
+        raise ValueError("program size too large")
+
     # parse the instruction
     mnemonic, _, mod = line.partition(" ")
 
@@ -104,49 +103,63 @@ for line in trunct:
     if(mnemonic in NO_MOD):
         curr = NO_MOD.get(mnemonic)
         curr = bin(curr)[2:]
-        temp.append(curr.zfill(8))
+        temp[adct] = curr.zfill(8)
 
     elif(mnemonic in REG_OPS):
         modval = getModVal(mod)
         curr = REG_OPS.get(mnemonic)+int(modval, 2)
         curr = bin(curr)[2:]
-        temp.append(curr.zfill(8))
+        temp[adct] = curr.zfill(8)
 
     elif(mnemonic in PAIR_OPS):
         modval = bin(2*int(mod[0]))[2:]
         curr = PAIR_OPS.get(mnemonic)+int(modval, 2)
         curr = bin(curr)[2:]
-        temp.append(curr.zfill(8))
+        temp[adct] = curr.zfill(8)
 
     elif(mnemonic in IMM_OPS): 
-        modval = bin(int(mod[0]))[2:]
+        modval = getModVal(mod)
         curr = IMM_OPS.get(mnemonic)+int(modval, 2)
         curr = bin(curr)[2:]
-        temp.append(curr.zfill(8))
+        temp[adct] = curr.zfill(8)
         
     elif(mnemonic in TWO_BYTE): 
         first, _, second = mod.partition(",")
         
         if(mnemonic == "FIM"):
-            first = first[0]
+            first = str(int(first[0])*2)
         
         firstval = getModVal(first.strip())
         secondval = getModVal(second.strip())
 
+        if(mnemonic == "JUN" or mnemonic == "JMS"):
+            firstval = firstval[:4]
+            secondval = firstval[4:]
+
+
+        if(mnemonic == "JCN" or mnemonic == "ISZ"):
+            secondval = secondval.zfill(12)
+            if(second.strip() in labmap):
+                page = bin(adct+2)[2:].zfill(12)[:4]
+                if(secondval[:4] != page):
+                    raise ValueError(f"Error in {line}: target address {second} must be in page {page}, but it points to page {secondval[:4]}")
+                else:
+                    secondval = secondval[4:]
+
         curr = TWO_BYTE.get(mnemonic)+int(firstval, 2)
         curr = bin(curr)[2:].zfill(8)
-        temp.append(curr)
-        temp.append(secondval.zfill(8))
-
-        
+        temp[adct] = curr.zfill(8)
+        adct += 1
+        temp[adct] = secondval.zfill(8)
+    elif(line[0] == "*"):
+        adct = int(line.rpartition("=")[2])
+        continue
     else:
-        warnings.warn(f"Mnemonic {mnemonic} is invalid")
-    
-    
+        raise ValueError(f"Invalid Mnemonic: {mnemonic}")
+
+    adct += 1
+
 
 with open("binout.txt", "w", encoding="utf-8") as binout:
     for i in range(0, len(temp)):
         print(temp[i], file=binout)
-
-# * means set the counter to the number it indicates
-# $ marks the end of the program when it's at the end of it
