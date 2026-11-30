@@ -60,14 +60,14 @@ module ROM_Chip #(
 
     // ---------- State ----------
     reg [7:0] accessAddress;
-    reg selectedROM; // A3 matched: supply the instruction
-    reg selectedIO; // last SRC matched: target of WRR/RDR
-    reg [3:0] operator, oprand;
-    reg ioInstr; // CM_ROM was high in M2
-    reg [3:0] ioFlipFlop; // output latch
+    reg selectedROM; //A3 matched: supply the instruction
+    reg selectedIO; //last SRC matched: target of WRR/RDR
+    reg [3:0] operator, operand;
+    reg ioInstr; //CM_ROM was high in M2
+    reg [3:0] ioFlipFlop; //output latch
 
-    wire isWRR = ioInstr && selectedIO && opr == OPR_IO && opa == OPA_WRR;
-    wire isRDR = ioInstr && selectedIO && opr == OPR_IO && opa == OPA_RDR;
+    wire isWRR = ioInstr && selectedIO && operator == OPR_IO && operand == OPA_WRR;
+    wire isRDR = ioInstr && selectedIO && operator == OPR_IO && operand == OPA_RDR;
 
     always @(posedge clk) begin
         if (reset) begin
@@ -84,7 +84,7 @@ module ROM_Chip #(
                 PH_A2: accessAddress[7:4] <= dataIn;
                 PH_A3: selectedROM <= (dataIn == identity);
 
-                PH_M1: opr <= dataIn;
+                PH_M1: operator <= dataIn;
                 PH_M2: begin
                     operand <= dataIn;
                     ioInstr <= CM_ROM;
@@ -101,7 +101,6 @@ module ROM_Chip #(
         end
     end
 
-    // ---------- Bus output (combinational) ----------
     always @* begin
         dataOut = 4'h0;
         dataOE  = 1'b0;

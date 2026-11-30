@@ -27,13 +27,13 @@ module Microprocessor(
     
     input  [3:0] extDataIn,         // ROM/RAM data -> CPU
     output [3:0] extDataOut,        // CPU -> ROM/RAM (addresses, write data)
-    output       extDataOutEnable,
+    output extDataOutEnable,
     output [2:0] phase,             // to ROM/RAM
-    output       sync,
+    output sync,
 
-    output       srcStrobe,         // X2/X3 of SRC: address nibbles on extDataOut
-    output       dclStrobe,         // X2 of DCL: ACC on extDataOut
-    output       ioStrobe,          // X1-X3 of RAM/ROM-port group
+    output srcStrobe,         // X2/X3 of SRC: address nibbles on extDataOut
+    output dclStrobe,         // X2 of DCL: ACC on extDataOut
+    output ioStrobe,          // X1-X3 of RAM/ROM-port group
     output [3:0] ioCmd              // opa for the RAM/ROM-port group
     );
     //Internal data bus for data transmission

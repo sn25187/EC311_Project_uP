@@ -21,10 +21,6 @@
 
 
 module Register_File(
-    inout dataBus0,
-    inout dataBus1,
-    input addressBus0,
-    input addressBus1,
-    input writeEnable
+    
     );
 endmodule

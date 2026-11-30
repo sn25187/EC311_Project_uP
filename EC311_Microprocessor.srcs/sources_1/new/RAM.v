@@ -19,9 +19,6 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 module RAM(
-    input addressBus2,
-    input writeEnable,
-    inout dataBus0,
-    input clock
+    
 );
 endmodule
