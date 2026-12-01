@@ -7,13 +7,16 @@ module Topsheet(
     input reset,
     input UART_TXD_IN
     );
-
-
+    //External data bus for data transmission
+    wire [3:0] extdataBus;
+    
+    //External Buffer lines
+    wire externalDataBufferInEnable;
+    wire [3:0] externalDataBuffer;
     
     // TIMING GENERATOR FOR PROCESSOR
     wire [2:0] processor_state;
     wire processor_sync;
-    Timing_Generator processor_tgen(clk, rst, processor_state, processor_sync);
 
     //UART_RX
     wire UART_done;
@@ -39,12 +42,37 @@ module Topsheet(
                   );
     
     //ROM
+    wire [3:0]RomData;
+    wire RomOutputEnable;
+    wire ROM_phase = (write_en)? loader_state : processor_state;
     ROM rom(.clk(clk), 
             .reset(reset), 
-            .lphase(loader_state), .cphase(processor_state), 
+            .phase(ROM_phase), 
             .dataIn(loader_out), 
             .writeEnable(write_en), .outputEnable(),
-            .dataOut());
-
+            .dataOut(RomData));
     
+    //Microprocessor
+    wire [3:0] processor_data;
+    wire ProcessorOutputEnable;
+    wire srcStrobe, dclStrobe, ioStrobe, ioCmd;
+    Microprocessor microprocessor(
+            .clk(clk),
+            .cpuReset(write_en),
+            .testPin(),
+            .extDataIn(extdataBus),       
+            .extDataOut(processor_data),       
+            .extDataOutEnable(ProcessorOutputEnable),
+            .phase(processor_state),             
+            .sync(processor_sync),
+            .srcStrobe(srcStrobe),         
+            .dclStrobe(dclStrobe),        
+            .ioStrobe(ioStrobe),          
+            .ioCmd(ioCmd)              
+    );
+    
+    
+    
+    assign extdataBus = {{4{RomOutputEnable}} & RomData} |
+                        {{4{ProcessorOutputEnable}} & processor_data} ;
 endmodule
