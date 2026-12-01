@@ -7,12 +7,16 @@ module Loader (
     input wire rst,
     input wire valid,
     input wire [7:0] data_in,
-    input wire done,
+    input wire in_done,
 
     output reg write_en, // to ROM --> 1 means write to memory. --> only turn to 0 when writing is done
+
     output reg [2:0] phase,
     output reg [3:0] data_out,
-    output reg rst_ROM // turn this on before i start writing to the ROM
+    output reg rst_ROM, // turn this on before i start writing to the ROM
+
+    //rst_CPU_tgen = !write_en
+    //out_done = !write_en
 );
 
     reg [11:0] prgmcntr = 0; // ROM has 4096 addresses, which can be stored in 12 bits
@@ -64,7 +68,7 @@ module Loader (
                     end
                 end
                 WAIT_FOR_FRAME: begin
-                    if(done) lstate = DONE;
+                    if(in_done) lstate = DONE;
                     else if(valid_posedge) lstate <= WAIT_FOR_A1;
                 end
                 WAIT_FOR_A1: begin
