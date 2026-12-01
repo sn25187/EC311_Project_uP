@@ -6,7 +6,7 @@ module Topsheet(
     input UART_TXD_IN
     );
 
-    // External data bus shared by the CPU, ROM (and later RAM)
+    // External data bus shared by the CPU, ROM and RAM
     wire [3:0] extdataBus;
 
     // ---------------- UART receiver ----------------
@@ -41,7 +41,7 @@ module Topsheet(
     wire [3:0] processor_data;          // CPU -> bus
     wire       ProcessorOutputEnable;
     wire       srcStrobe, dclStrobe, ioStrobe;
-    wire [3:0] ioCmd;
+    wire [3:0] ioCmd;                   // must be 4 bits wide
 
     Microprocessor microprocessor(
         .clk(clk),
@@ -71,10 +71,28 @@ module Topsheet(
             .outputEnable(RomOutputEnable),
             .dataOut(RomData));
 
+    // ---------------- RAM ----------------
+    wire [3:0] RamData;
+    wire       RamOutputEnable;
+
+    RAM #(.NUM_BANKS(4)) ram(
+        .clk(clk),
+        .reset(reset),
+        .phase(processor_state),
+        .srcStrobe(srcStrobe),
+        .dclStrobe(dclStrobe),
+        .ioStrobe(ioStrobe),
+        .ioCmd(ioCmd),
+        .dataIn(extdataBus),
+        .dataOut(RamData),
+        .outputEnable(RamOutputEnable),
+        .portOut()                      // output-port pins not used
+    );
+
     // ---------------- Shared external bus ----------------
     // Whoever is enabled drives the bus; everyone else contributes 0.
-    // Later, add the RAM here: | ({4{RamOutputEnable}} & RamData)
     assign extdataBus = ({4{RomOutputEnable}}       & RomData) |
+                        ({4{RamOutputEnable}}       & RamData) |
                         ({4{ProcessorOutputEnable}} & processor_data);
 
 endmodule
