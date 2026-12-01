@@ -1,34 +1,50 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 11/22/2026 07:35:01 PM
-// Design Name: 
-// Module Name: Topsheet
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
+// lol note from lulu: empty () in modules means idk what to put there yet
 
 module Topsheet(
     input clk,
     input reset,
     input UART_TXD_IN
-   
     );
+
+
     
-    ROM rom(.clk(clk), .reset(reset), 
-            .phase(), .dataIn(), 
-            .writeEnable(), .outputEnable(),
+    // TIMING GENERATOR FOR PROCESSOR
+    wire [2:0] processor_state;
+    wire processor_sync;
+    Timing_Generator processor_tgen(clk, rst, processor_state, processor_sync);
+
+    //UART_RX
+    wire UART_done;
+    UART_Rx uart_rx(.clk(clk), .reset(reset), 
+                    .rx(UART_TXD_IN), 
+                    .valid(),
+                    .data_out(),
+                    .done()
+                    );
+
+    //LOADER
+    wire [2:0] loader_state;
+    wire [3:0] loader_out;
+    wire write_en;
+    Loader loader(.clk(clk), .reset(reset), 
+                  .valid(), 
+                  .data_in(UART_data), 
+                  .in_done(UART_done), 
+                  .write_en(write_en), 
+                  .phase(loader_state), 
+                  .data_out(loader_out), 
+                  .rst_ROM()
+                  );
+    
+    //ROM
+    ROM rom(.clk(clk), 
+            .reset(reset), 
+            .lphase(loader_state), .cphase(processor_state), 
+            .dataIn(loader_out), 
+            .writeEnable(write_en), .outputEnable(),
             .dataOut());
+
+    
 endmodule

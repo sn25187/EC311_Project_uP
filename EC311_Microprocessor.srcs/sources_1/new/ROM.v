@@ -3,13 +3,26 @@
 module ROM(
     input clk,
     input reset,
-    input [2:0] phase,
+    input [2:0] lphase, //phase synced to the loader's; synced w/ top sheet
+    input [2:0] cphase, // phase synced to the CPU's; synced w/ top sheet
     input [3:0] dataIn,
     input writeEnable,
+
 
     output reg outputEnable,
     output reg [3:0] dataOut
 );
+
+    reg [2:0] real_phase;
+
+    always @(posedge clk) begin
+        real_phase = (writeEnable)? lphase : cphase;
+    end
+
+
+// ===================================================================
+
+
     localparam PH_A1 = 0,
                PH_A2 = 1,
                PH_A3 = 2,
