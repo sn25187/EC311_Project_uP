@@ -10,7 +10,7 @@ module Loader (
     input wire done,
 
     output reg write_en, // to ROM --> 1 means write to memory. --> only turn to 0 when writing is done
-    output wire [2:0] phase,
+    output reg [2:0] phase,
     output reg [3:0] data_out,
     output reg rst_ROM // turn this on before i start writing to the ROM
 );
@@ -24,8 +24,7 @@ module Loader (
                             .rst(rst), 
                             .state(tstate), 
                             .sync());
-    assign phase = tstate;
-    localparam A1 = 0, A2 = 1, A3 = 2, M1 = 3, M2 = 4;
+    localparam A1 = 0, A2 = 1, A3 = 2, M1 = 3, M2 = 4, X1 = 5, X2 = 6, X3 = 7;
 
     // to help load at the right times
     wire valid_posedge;
@@ -52,7 +51,7 @@ module Loader (
             data_out <= 0;
             lstate <= RESET_ROM; // sets rst_ROM in case-switch
         end else begin
-            phase <=tstate;
+            phase <= tstate;
             case(lstate)
                 RESET_ROM: begin
                     if(rom_rst_hold_time != 4'b1111) begin 
@@ -80,7 +79,7 @@ module Loader (
                         M2: begin
                             data_out <= data_in[3:0];
                             prgmcntr <= prgmcntr+1;
-                            lstate <= WAITING_FOR_FRAME;
+                            lstate <= WAIT_FOR_FRAME;
                         end
                     endcase
                 end

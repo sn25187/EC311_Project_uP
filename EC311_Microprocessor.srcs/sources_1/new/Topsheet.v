@@ -22,7 +22,8 @@
 
 module Topsheet(
     input clk,
-    input reset
+    input reset,
+    input UART_TXD_IN
     
     );
     
