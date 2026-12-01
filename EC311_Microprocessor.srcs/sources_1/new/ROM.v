@@ -3,26 +3,13 @@
 module ROM(
     input clk,
     input reset,
-    input [2:0] lphase, //phase synced to the loader's; synced w/ top sheet
-    input [2:0] cphase, // phase synced to the CPU's; synced w/ top sheet
+    input [2:0] phase,      // already muxed (loader or CPU) in Topsheet
     input [3:0] dataIn,
-    input writeEnable,
-
+    input writeEnable,      // 1 = loader is writing, 0 = CPU is reading
 
     output reg outputEnable,
     output reg [3:0] dataOut
 );
-
-    reg [2:0] real_phase;
-
-    always @(posedge clk) begin
-        real_phase = (writeEnable)? lphase : cphase;
-    end
-
-
-// ===================================================================
-
-
     localparam PH_A1 = 0,
                PH_A2 = 1,
                PH_A3 = 2,
@@ -30,7 +17,16 @@ module ROM(
                PH_M2 = 4;
 
     reg [11:0] accessAddress;
-    reg [7:0]  memoryCells [0:4095];
+    reg [3:0]  memHi [0:4095];   // bits [7:4] of each byte (OPR)
+    reg [3:0]  memLo [0:4095];   // bits [3:0] of each byte (OPA)
+
+    integer k;
+    initial begin
+        for (k = 0; k < 4096; k = k + 1) begin
+            memHi[k] = 4'h0;
+            memLo[k] = 4'h0;
+        end
+    end
 
     always @(posedge clk) begin
         if (reset) begin
@@ -38,25 +34,11 @@ module ROM(
         end
         else begin
             case (phase)
-                PH_A1: begin 
-                    accessAddress[3:0] <= dataIn;
-                end
-                PH_A2: begin
-                    accessAddress[7:4] <= dataIn;
-                end
-                PH_A3: begin
-                    accessAddress[11:8] <= dataIn;
-                end
-                PH_M1: begin
-                    if (writeEnable) begin
-                        memoryCells[accessAddress][7:4] <= dataIn;
-                    end
-                end
-                PH_M2: begin
-                    if (writeEnable) begin
-                        memoryCells[accessAddress][3:0] <= dataIn;
-                    end
-                end
+                PH_A1: accessAddress[3:0]  <= dataIn;
+                PH_A2: accessAddress[7:4]  <= dataIn;
+                PH_A3: accessAddress[11:8] <= dataIn;
+                PH_M1: if (writeEnable) memHi[accessAddress] <= dataIn;
+                PH_M2: if (writeEnable) memLo[accessAddress] <= dataIn;
                 default: ;
             endcase
         end
@@ -67,14 +49,8 @@ module ROM(
         dataOut = 0;
         if (!reset && !writeEnable) begin
             case (phase)
-                PH_M1: begin
-                    outputEnable = 1;
-                    dataOut = memoryCells[accessAddress][7:4];
-                end
-                PH_M2: begin
-                    outputEnable = 1;
-                    dataOut = memoryCells[accessAddress][3:0];
-                end
+                PH_M1: begin outputEnable = 1; dataOut = memHi[accessAddress]; end
+                PH_M2: begin outputEnable = 1; dataOut = memLo[accessAddress]; end
                 default: ;
             endcase
         end
