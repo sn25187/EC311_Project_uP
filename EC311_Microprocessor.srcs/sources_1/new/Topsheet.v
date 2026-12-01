@@ -24,7 +24,7 @@ module Topsheet(
     input clk,
     input reset,
     input UART_TXD_IN
-    
+   
     );
     
     ROM rom(.clk(clk), .reset(reset), 
