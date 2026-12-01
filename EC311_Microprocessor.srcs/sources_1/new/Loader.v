@@ -13,7 +13,7 @@ module Loader (
 
     output reg [2:0] phase,
     output reg [3:0] data_out,
-    output reg rst_ROM, // turn this on before i start writing to the ROM
+    output reg rst_ROM // turn this on before i start writing to the ROM
 
     //rst_CPU_tgen = !write_en
     //out_done = !write_en
