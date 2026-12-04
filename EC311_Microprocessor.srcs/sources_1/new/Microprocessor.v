@@ -15,6 +15,7 @@ module Microprocessor(
     output extDataOutEnable,        // 1 when the CPU (not a ROM/RAM chip) is driving the external bus
     output [2:0] phase,             // to ROM/RAM
     output sync,
+    output cmROM,
 
     output srcStrobe,         // X2/X3 of SRC: address nibbles on extDataOut
     output dclStrobe,         // X2 of DCL: ACC on extDataOut
@@ -346,4 +347,5 @@ module Microprocessor(
     assign extDataOut       = cpuDrivenBus;
     assign extDataOutEnable = ~(phM1 | phM2) & ~(memRead & phX2);
 
+    assign cmRom = ((phase == 3'd4) & dec_ioOp) | ((phase == 3'd6) & dec_src);   // M2 & ioOp, X2 & src
 endmodule

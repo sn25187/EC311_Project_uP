@@ -3,56 +3,64 @@
 module ROM(
     input clk,
     input reset,
-    input [2:0] phase,      // already muxed (loader or CPU) in Topsheet
+
+    input [2:0] phase,
+    input CM_ROM,        
     input [3:0] dataIn,
-    input writeEnable,      // 1 = loader is writing, 0 = CPU is reading
+    input writeEnable, // loader write
 
     output reg outputEnable,
-    output reg [3:0] dataOut
+    output reg [3:0] dataOut,
+
+    input [31:0] ioIn, // chips 0-7  : 8 ports x 4 bits (inputs)
+    output [31:0] ioOut // chips 8-15 : 8 ports x 4 bits (outputs)
 );
-    localparam PH_A1 = 0,
-               PH_A2 = 1,
-               PH_A3 = 2,
-               PH_M1 = 3,
-               PH_M2 = 4;
 
-    reg [11:0] accessAddress;
-    reg [3:0]  memHi [0:4095];   // bits [7:4] of each byte (OPR)
-    reg [3:0]  memLo [0:4095];   // bits [3:0] of each byte (OPA)
+    localparam NUM_CHIPS = 16;
+    localparam NUM_INPUT_CHIPS = 8; // chips below this are inputs, the rest outputs
 
-    integer k;
-    initial begin
-        for (k = 0; k < 4096; k = k + 1) begin
-            memHi[k] = 4'h0;
-            memLo[k] = 4'h0;
+    wire [NUM_CHIPS-1:0] chipOE;
+    wire [NUM_CHIPS*4-1:0] chipDataOut;
+
+    genvar i;
+    generate
+        for (i = 0; i < NUM_CHIPS; i = i + 1) begin : rom_chips
+            localparam [3:0] ID  = i;
+            localparam [3:0] DIR = (i < NUM_INPUT_CHIPS) ? 4'b1111 : 4'b0000;
+
+            wire [3:0] chipIoIn;
+            wire [3:0] chipIoOut;
+
+            if (i < NUM_INPUT_CHIPS) begin : in_port
+                assign chipIoIn = ioIn[4*i +: 4];
+            end else begin : out_port
+                assign chipIoIn = 4'b0000;
+                assign ioOut[4*(i-NUM_INPUT_CHIPS) +: 4] = chipIoOut;
+            end
+
+            ROM_Chip #(
+                .identity(ID),
+                .IO_DIR  (DIR)
+            ) chip (
+                .clk         (clk),
+                .reset       (reset),
+                .CM_ROM      (CM_ROM),
+                .writeEnable (writeEnable),
+                .phase       (phase),
+                .dataIn      (dataIn),
+                .dataOut     (chipDataOut[4*i +: 4]),
+                .dataOE      (chipOE[i]),
+                .ioIn (chipIoIn),
+                .ioOut (chipIoOut)
+            );
         end
-    end
+    endgenerate
 
-    always @(posedge clk) begin
-        if (reset) begin
-            accessAddress <= 0;
-        end
-        else begin
-            case (phase)
-                PH_A1: accessAddress[3:0]  <= dataIn;
-                PH_A2: accessAddress[7:4]  <= dataIn;
-                PH_A3: accessAddress[11:8] <= dataIn;
-                PH_M1: if (writeEnable) memHi[accessAddress] <= dataIn;
-                PH_M2: if (writeEnable) memLo[accessAddress] <= dataIn;
-                default: ;
-            endcase
-        end
-    end
-
+    integer j;
     always @(*) begin
-        outputEnable = 0;
-        dataOut = 0;
-        if (!reset && !writeEnable) begin
-            case (phase)
-                PH_M1: begin outputEnable = 1; dataOut = memHi[accessAddress]; end
-                PH_M2: begin outputEnable = 1; dataOut = memLo[accessAddress]; end
-                default: ;
-            endcase
-        end
+        outputEnable = |chipOE;
+        dataOut      = 4'h0;
+        for (j = 0; j < NUM_CHIPS; j = j + 1)
+            dataOut = dataOut | chipDataOut[4*j +: 4];
     end
 endmodule

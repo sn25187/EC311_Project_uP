@@ -3,7 +3,9 @@
 module Topsheet(
     input clk,
     input reset,
-    input UART_TXD_IN
+    input UART_TXD_IN,
+    
+    output [15:0] LED
     );
 
     // External data bus shared by the CPU, ROM and RAM
@@ -60,17 +62,22 @@ module Topsheet(
 
     // ---------------- ROM ----------------
     wire [3:0] RomData;
-    wire       RomOutputEnable;
-    wire [2:0] ROM_phase = write_en ? loader_state : processor_state;  // 3 bits
+    wire RomOutputEnable;
+    wire [2:0] ROM_phase = write_en? loader_state : processor_state;  // 3 bits
+    wire cmRom;
+    wire [31:0] romIoOut;
 
-    ROM rom(.clk(clk),
-            .reset(reset),
+    ROM rom(.clk(clk), .reset(reset),
             .phase(ROM_phase),
-            .dataIn(write_en ? loader_out : processor_data),  // loader data, or the CPU's PC address
+            .CM_ROM(cmRom & ~write_en),
+            .dataIn(write_en? loader_out : extdataBus),
             .writeEnable(write_en),
             .outputEnable(RomOutputEnable),
-            .dataOut(RomData));
+            .dataOut(RomData),
+            .ioIn(32'b0),            // or {16'b0, SW} to use the switches as input ports
+            .ioOut(romIoOut));
 
+    assign LED = {write_en, 3'b000, romIoOut[11:0]};  // LED15 = "loader active"
     // ---------------- RAM ----------------
     wire [3:0] RamData;
     wire       RamOutputEnable;
