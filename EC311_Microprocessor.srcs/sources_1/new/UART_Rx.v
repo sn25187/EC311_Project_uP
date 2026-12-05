@@ -5,7 +5,7 @@
 
 module UART_Rx #(
     parameter CLK_FREQ = 100_000_000, 
-    parameter BAUD_RATE = 115200 // change to actual baud rate if necessary
+    parameter BAUD_RATE = 9600 // change to actual baud rate if necessary
 )(
     input wire clk,
     input wire rst,

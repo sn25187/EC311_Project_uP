@@ -2,8 +2,8 @@ import serial
 
 # CUSTOMIZABLES
 prgm = "binout.txt" # mahcine code program file name
-serPort = 'COM3' # serial port
-baudrate = 115200 
+serPort = 'COM4' # serial port
+baudrate = 9600 
 timeout = 1 # unit: seconds
 
 # Initialize the serial port 
