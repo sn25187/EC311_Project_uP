@@ -47,7 +47,7 @@ module ROM(
                 .CM_ROM      (CM_ROM),
                 .writeEnable (writeEnable),
                 .phase       (phase),
-                .dataIn      (dataIn),
+                .dataIn(write_en ? loader_out : extdataBus),
                 .dataOut     (chipDataOut[4*i +: 4]),
                 .dataOE      (chipOE[i]),
                 .ioIn (chipIoIn),
