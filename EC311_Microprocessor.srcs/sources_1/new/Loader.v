@@ -46,44 +46,42 @@ module Loader (
     reg [3:0] rom_rst_hold_time = 0;
 
 
-    always@(posedge clk) begin
+    always @(posedge clk) begin
         write_en <= 1;
-        if(rst) begin
-            rom_rst_hold_time <= 0; // sets rst_ROM in case-switch
-            write_en <= 1;
+        if (rst) begin
+            rom_rst_hold_time <= 0;
+            rst_ROM  <= 0;
             prgmcntr <= 0;
             data_out <= 0;
-            lstate <= RESET_ROM; // sets rst_ROM in case-switch
+            phase    <= X1;
+            lstate   <= RESET_ROM;
         end else begin
-            phase <= tstate;
-            case(lstate)
+            phase <= (lstate == LOADING) ? tstate : X1;   // only expose A1..M2 during a load
+            case (lstate)
                 RESET_ROM: begin
-                    if(rom_rst_hold_time != 4'b1111) begin 
-                        rom_rst_hold_time <= rom_rst_hold_time+1;
+                    if (rom_rst_hold_time != 4'b1111) begin
+                        rom_rst_hold_time <= rom_rst_hold_time + 1;
                         rst_ROM <= 1;
                     end else begin
                         rst_ROM <= 0;
-                        lstate <= WAIT_FOR_FRAME;
-                        write_en <= 1;
+                        lstate  <= WAIT_FOR_FRAME;
                     end
                 end
                 WAIT_FOR_FRAME: begin
-                    if(in_done) lstate = DONE;
-                    else if(valid_posedge) lstate <= WAIT_FOR_A1;
+                    if (valid_posedge)  lstate <= WAIT_FOR_A1;   // valid first: done can arrive with the last byte
+                    else if (in_done)   lstate <= DONE;          // was "=", now non-blocking
                 end
-                WAIT_FOR_A1: begin
-                    lstate <= (tstate == X3)? LOADING : WAIT_FOR_A1;
-                end
+                WAIT_FOR_A1: lstate <= (tstate == X3) ? LOADING : WAIT_FOR_A1;
                 LOADING: begin
-                    case(tstate)
+                    case (tstate)
                         A1: data_out <= prgmcntr[3:0];
                         A2: data_out <= prgmcntr[7:4];
                         A3: data_out <= prgmcntr[11:8];
                         M1: data_out <= data_in[7:4];
                         M2: begin
                             data_out <= data_in[3:0];
-                            prgmcntr <= prgmcntr+1;
-                            lstate <= WAIT_FOR_FRAME;
+                            prgmcntr <= prgmcntr + 1;
+                            lstate   <= WAIT_FOR_FRAME;
                         end
                     endcase
                 end
@@ -91,7 +89,6 @@ module Loader (
             endcase
         end
     end
-
 endmodule
 
 

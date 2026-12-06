@@ -347,5 +347,5 @@ module Microprocessor(
     assign extDataOut       = cpuDrivenBus;
     assign extDataOutEnable = ~(phM1 | phM2) & ~(memRead & phX2);
 
-    assign cmRom = ((phase == 3'd4) & dec_ioOp) | ((phase == 3'd6) & dec_src);   // M2 & ioOp, X2 & src
+    assign cmROM = ((phase == 3'd4) & dec_ioOp) | ((phase == 3'd6) & dec_src);   // M2 & ioOp, X2 & src
 endmodule

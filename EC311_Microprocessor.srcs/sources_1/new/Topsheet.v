@@ -42,13 +42,15 @@ module Topsheet(
     wire       processor_sync;
     wire [3:0] processor_data;          // CPU -> bus
     wire       ProcessorOutputEnable;
+    wire       cmRom;
     wire       srcStrobe, dclStrobe, ioStrobe;
     wire [3:0] ioCmd;                   // must be 4 bits wide
 
     Microprocessor microprocessor(
         .clk(clk),
         .cpuReset(reset | write_en),    // held in reset while the loader writes
-        .testPin(1'b1),                 // active low, so 1 = not asserted
+        .testPin(1'b1),
+        .cmROM(cmRom),                 // active low, so 1 = not asserted
         .extDataIn(extdataBus),
         .extDataOut(processor_data),
         .extDataOutEnable(ProcessorOutputEnable),
@@ -64,7 +66,6 @@ module Topsheet(
     wire [3:0] RomData;
     wire RomOutputEnable;
     wire [2:0] ROM_phase = write_en? loader_state : processor_state;  // 3 bits
-    wire cmRom;
     wire [31:0] romIoOut;
 
     ROM rom(.clk(clk), .reset(reset),
