@@ -1,0 +1,13 @@
+        FIM 0P, 128     ; R0=8 -> chip 8
+        SRC 0P
+        LDM 10
+        WRR             ; LED[3:0] = 1010
+        FIM 1P, 144     ; chip 9
+        SRC 1P
+        LDM 5
+        WRR             ; LED[7:4] = 0101
+        FIM 2P, 160     ; chip 10
+        SRC 2P
+        LDM 15
+        WRR             ; LED[11:8] = 1111
+HALT:   JUN HALT

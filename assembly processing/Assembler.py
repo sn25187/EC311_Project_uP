@@ -37,7 +37,6 @@ def getModVal(mod):
         return bin(int(mod[1:], 8))[2:]
     else:
         return mod
-    return mod
 
 
 # REMOVE ALL COMMENTS ============================================
@@ -69,7 +68,7 @@ for line in cmtRmvd:
         adct = int(line.rpartition("=")[2])
         trunct.append(line)
         continue
-    label, _, instr = line.rpartition("\t")
+    label, _, instr = line.rpartition(":")
     mnemonic, _, mod = instr.partition(" ")
 
     # if there is a label, add it to the dictionary
@@ -82,7 +81,6 @@ for line in cmtRmvd:
         adct += 2
     else:
         adct += 1
-
 
 # pass 2: turn everything into binary   
 temp = ["00000000"]*4096
@@ -155,7 +153,8 @@ for line in trunct:
         adct = int(line.rpartition("=")[2])
         continue
     else:
-        raise ValueError(f"Invalid Mnemonic: {mnemonic}")
+        if(len(mnemonic) != 0):
+            raise ValueError(f"Invalid Mnemonic: {mnemonic}")
 
     adct += 1
 
