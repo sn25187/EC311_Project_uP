@@ -125,7 +125,7 @@ for line in trunct:
         first, _, second = mod.partition(",")
         
         if(mnemonic == "FIM"):
-            first = str(int(first[0])*2)
+            first = str(int(first.replace("P", ""))*2)
         
         firstval = getModVal(first.strip())
         secondval = getModVal(second.strip())
