@@ -1,13 +1,172 @@
-        FIM 0P, 128     ; R0=8 -> chip 8
-        SRC 0P
-        LDM 10
-        WRR             ; LED[3:0] = 1010
-        FIM 1P, 144     ; chip 9
-        SRC 1P
-        LDM 5
-        WRR             ; LED[7:4] = 0101
-        FIM 2P, 160     ; chip 10
-        SRC 2P
-        LDM 15
-        WRR             ; LED[11:8] = 1111
-HALT:   JUN HALT
+; ===== Random-order LED demo: ROM output chips 8, 9, 10 =====
+; LED[3:0]=chip 8 (128), LED[7:4]=chip 9 (144), LED[11:8]=chip 10 (160)
+; Each step writes the cumulative pattern for one chip.
+DLY = 14
+
+LDM 0
+FIM 0P,128
+SRC 0P
+WRR
+FIM 0P,144
+SRC 0P
+WRR
+FIM 0P,160
+SRC 0P
+WRR
+JMS DELAY
+
+; ---------- ROUND A: LED order 6,0,11,3,4,9,2,8,7,1,10,5 ----------
+FIM 0P,144      ; LED6
+SRC 0P
+LDM 4
+WRR
+JMS DELAY
+FIM 0P,128      ; LED0
+SRC 0P
+LDM 1
+WRR
+JMS DELAY
+FIM 0P,160      ; LED11
+SRC 0P
+LDM 8
+WRR
+JMS DELAY
+FIM 0P,128      ; LED3
+SRC 0P
+LDM 9
+WRR
+JMS DELAY
+FIM 0P,144      ; LED4
+SRC 0P
+LDM 5
+WRR
+JMS DELAY
+FIM 0P,160      ; LED9
+SRC 0P
+LDM 10
+WRR
+JMS DELAY
+FIM 0P,128      ; LED2
+SRC 0P
+LDM 13
+WRR
+JMS DELAY
+FIM 0P,160      ; LED8
+SRC 0P
+LDM 11
+WRR
+JMS DELAY
+FIM 0P,144      ; LED7
+SRC 0P
+LDM 13
+WRR
+JMS DELAY
+FIM 0P,128      ; LED1
+SRC 0P
+LDM 15
+WRR
+JMS DELAY
+FIM 0P,160      ; LED10
+SRC 0P
+LDM 15
+WRR
+JMS DELAY
+FIM 0P,144      ; LED5
+SRC 0P
+LDM 15
+WRR
+JMS DELAY
+JMS DELAY       ; hold all on
+JMS DELAY
+
+; ---------- clear ----------
+LDM 0
+FIM 0P,128
+SRC 0P
+WRR
+FIM 0P,144
+SRC 0P
+WRR
+FIM 0P,160
+SRC 0P
+WRR
+JMS DELAY
+
+; ---------- ROUND B: LED order 10,3,5,0,8,7,1,11,4,9,2,6 ----------
+FIM 0P,160      ; LED10
+SRC 0P
+LDM 4
+WRR
+JMS DELAY
+FIM 0P,128      ; LED3
+SRC 0P
+LDM 8
+WRR
+JMS DELAY
+FIM 0P,144      ; LED5
+SRC 0P
+LDM 2
+WRR
+JMS DELAY
+FIM 0P,128      ; LED0
+SRC 0P
+LDM 9
+WRR
+JMS DELAY
+FIM 0P,160      ; LED8
+SRC 0P
+LDM 5
+WRR
+JMS DELAY
+FIM 0P,144      ; LED7
+SRC 0P
+LDM 10
+WRR
+JMS DELAY
+FIM 0P,128      ; LED1
+SRC 0P
+LDM 11
+WRR
+JMS DELAY
+FIM 0P,160      ; LED11
+SRC 0P
+LDM 13
+WRR
+JMS DELAY
+FIM 0P,144      ; LED4
+SRC 0P
+LDM 11
+WRR
+JMS DELAY
+FIM 0P,160      ; LED9
+SRC 0P
+LDM 15
+WRR
+JMS DELAY
+FIM 0P,128      ; LED2
+SRC 0P
+LDM 15
+WRR
+JMS DELAY
+FIM 0P,144      ; LED6
+SRC 0P
+LDM 15
+WRR
+JMS DELAY
+JMS DELAY       ; hold all on
+JMS DELAY
+JUN START
+
+; ---------- DELAY subroutine (at 256 = 0x100 so JMS works with the assembler bug) ----------
+; Six chained ISZ counters R8..R13, with R13 preset to DLY.
+*=256
+DELAY:FIM 4P,0
+FIM 5P,0
+FIM 6P,DLY
+D1:ISZ 8,D1
+ISZ 9,D1
+ISZ 10,D1
+ISZ 11,D1
+ISZ 12,D1
+ISZ 13,D1
+BBL 0
