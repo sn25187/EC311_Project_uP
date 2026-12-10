@@ -93,9 +93,10 @@ OUTPUTS (LEDs)
 
 # Additional Notes
 ## AI Usage
-AI was used to help us understand the microprocessor's structure and how the intel4004 instruction set worked. After we understood the structure, we designed the functions, inputs, and outputs for the modules. The design was then given to AI to check for critical mistakes. After that, we scripted the modules, asking AI for syntax and logic help when we got stuck. Moreover, we used it to complete some modules, in particular those that required more advancing coding concepts. AI was also used to generate testing assembly code as well as the results we could expect, which we edited for minor mistakes and to fit our assembly dialect. 
+AI was used to help us understand the microprocessor's structure and how the intel4004 instruction set worked. After we understood the structure, we designed the functions, inputs, and outputs for the modules. The design was then given to AI to check for critical mistakes. After that, we scripted the modules, asking AI for syntax and logic help when we got stuck. Moreover, we used it to complete some partially written modules, in particular those that required more advancing coding concepts. AI was also used to generate testing assembly code as well as the results we could expect, which we edited for minor mistakes and to fit our assembly dialect. 
 
 ## Assembly Dialect
 - include ":" after labels
 - when mentioning register pairs, the numerical part must come before "P"
 - must include "HALT: JUN HALT" at the end of the program if you wish to terminate it, as the 4004 instruction set has no HLT instruction. 
+- don't include a START label unless you explicitly reference it with a JUN.
